@@ -1,0 +1,64 @@
+body {
+    margin: 0;
+    font-family: 'Fira Code', monospace;
+    background-color: #000000;
+    color: #ebdbb2;
+  }
+  
+  header, main, footer {
+    padding: 2rem;
+    max-width: 800px;
+    margin: auto;
+  }
+  
+  header {
+    border-bottom: 2px solid #1d2021;
+    text-align: center;
+  }
+  
+  header h1 {
+    color: #fabd2f;
+  }
+  
+  header a {
+    color: #83a598;
+    text-decoration: none;
+  }
+  
+  .icons img {
+    width: 40px;
+    height: 40px;
+    margin: 10px;
+    transition: transform 0.2s ease;
+  }
+  
+  .icons img:hover {
+    transform: scale(1.2);
+  }
+  
+  h2 {
+    color: #fe8019;
+    border-bottom: 1px solid #3c3836;
+    padding-bottom: 0.3rem;
+  }
+  
+  ul li {
+    margin-bottom: 0.5rem;
+  }
+  
+  footer {
+    text-align: center;
+    border-top: 2px solid #1d2021;
+    padding-top: 1rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #928374;
+  }
+  
+  @media (max-width: 600px) {
+    .icons img {
+      width: 30px;
+      height: 30px;
+    }
+  }
+  
