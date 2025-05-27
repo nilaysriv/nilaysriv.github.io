@@ -16,6 +16,3 @@ document.getElementById("toggle-theme").addEventListener("click", () => {
         root.style.setProperty("--title", "#fcbf49");
     }
 });
-// script.js
-// Currently not needed, but you can add interactivity here
-console.log("Portfolio loaded for Nilay Rakesh");
