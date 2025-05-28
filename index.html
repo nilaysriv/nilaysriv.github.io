@@ -10,11 +10,17 @@
 </head>
 <body>
 <nav class="navbar">
-    <button onclick="showTab('home')">Home</button>
-    <button onclick="showTab('skills')">Skills</button>
-    <button onclick="showTab('projects')">Projects</button>
-    <button onclick="showTab('experience')">Experience</button>
-    <button onclick="showTab('artworks')">Artworks</button>
+    <div class="navbar-left">
+        <img src="images/logo.png" class="weblogo" id="weblogo">
+        <span class="nav-name">Nilay</span>
+    </div>
+    <div class="navbar-right">
+        <button onclick="showTab('home')">Home</button>
+        <button onclick="showTab('skills')">Skills</button>
+        <button onclick="showTab('projects')">Projects</button>
+        <button onclick="showTab('experience')">Experience</button>
+        <button onclick="showTab('artworks')">Artworks</button>
+    </div>
 </nav>
 
 <div class="floating-buttons">
@@ -23,16 +29,19 @@
 
 <section id="home" class="tab-content active">
     <div class="overlay">
-        <h1>Nilay Rakesh</h1>
+        <h1>About Me</h1>
         <p class="bio">
-            I'm a B.Tech Bioinformatics student passionate about coding, data, and discovery.
+            I'm a Bioinformatics student passionate about coding, data, and discovery.
             I love blending biology with technology to solve real-world problems.
-            Outside of work, I enjoy working out, gaming, drawing, and spending time with my dogs.
+            Outside of work, I enjoy working out, gaming, drawing, and spending time with my dogs. I listen to heavy metal and indie rock a lot.
+
+
         </p>
         <p>
-           <img src="images/li.png"  class="inline-icon"><a href="https://www.linkedin.com/in/nilay-rakesh/" target="_blank"> LinkedIn</a> |
-            <img src="images/gh.png"  class="inline-icon"><a href="https://github.com/nilaysriv" target="_blank"> GitHub</a> |
-            <img src="images/is.svg"  class="inline-icon"> <a href="https://instagram.com/nilay_srv" target="_blank"> Instagram </a>
+           <img src="images/li.png"  class="inline-icon"><a href="https://www.linkedin.com/in/nilay-rakesh/" target="_blank"> LinkedIn</a><br><br>
+            <img src="images/gh.png"  class="inline-icon"><a href="https://github.com/nilaysriv" target="_blank"> GitHub</a> <br><br>
+            <img src="images/is.svg"  class="inline-icon"> <a href="https://instagram.com/nilay_srv" target="_blank"> Instagram </a> <br><br>
+            <img src="images/Spt.png" class="inline-icon"> <a href="https://open.spotify.com/user/nilayrakesh?si=I2ZGTAKQQwKiaWAfBJLSCg&nd=1&dlsi=09c0af302e2a43c5" target="_blank"> Spotify</a>
         </p>
     </div>
 </section>
