@@ -1,33 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nilay</title>
-    <link rel="icon" href="fox.png">
+    <link rel="icon" href="images/fox.png">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<button id="toggle-theme" title="Toggle Dark Mode">🌓</button>
+<nav class="navbar">
+    <button onclick="showTab('home')">Home</button>
+    <button onclick="showTab('skills')">Skills</button>
+    <button onclick="showTab('projects')">Projects</button>
+    <button onclick="showTab('experience')">Experience</button>
+    <button onclick="showTab('artworks')">Artworks</button>
+</nav>
 
-<header>
-    <h1>Nilay Rakesh</h1>
-    <p><a href="mailto:nilayrakesh74@gmail.com">nilayrakesh74@gmail.com</a></p>
-    <p>
-        <a href="https://www.linkedin.com/in/nilay-rakesh/" target="_blank">LinkedIn</a> |
-        <a href="https://github.com/nilaysriv" target="_blank">GitHub</a>
-    </p>
-    <p class="intro">
-        I'm a B.Tech Bioinformatics student with a strong foundation in programming and data analysis. I enjoy blending biology with technology to solve real-world problems. With hands-on experience in Python, C++, SQL, and R, I’ve interned with leading startups and research labs, gaining practical skills in both development and data science. I’m always eager to learn, build, and contribute to impactful projects.
-    </p>
-</header>
+<div class="floating-buttons">
+    <button onclick="window.location.href='mailto:nilayrakesh74@gmail.com'">📧 Contact Me</button>
+</div>
 
-<main>
-    <section class="fade-in">
-        <h2><strong>Skills</strong></h2>
-        <div class="skills icons nameskill">
-            <!-- 12 skills in 3x4 grid -->
+<section id="home" class="tab-content active">
+    <div class="overlay">
+        <h1>Nilay Rakesh</h1>
+        <p class="bio">
+            I'm a B.Tech Bioinformatics student passionate about coding, data, and discovery.
+            I love blending biology with technology to solve real-world problems.
+            Outside of work, I enjoy working out, gaming, drawing, and spending time with my dogs.
+        </p>
+        <p>
+           <img src="images/li.png"  class="inline-icon"><a href="https://www.linkedin.com/in/nilay-rakesh/" target="_blank"> LinkedIn</a> |
+            <img src="images/gh.png"  class="inline-icon"><a href="https://github.com/nilaysriv" target="_blank"> GitHub</a> |
+            <img src="images/is.svg"  class="inline-icon"> <a href="https://instagram.com/nilay_srv" target="_blank"> Instagram </a>
+        </p>
+    </div>
+</section>
+
+<section id="skills" class="tab-content">
+    <div class="overlay">
+        <h2>Skills</h2>
+        <div class="grid-icons">
             <div><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" title="C" /><p><strong>C</strong></p></div>
             <div><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" title="C++" /><p><strong>C++</strong></p></div>
             <div><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" title="Python" /><p><strong>Python</strong></p></div>
@@ -41,38 +54,76 @@
             <div><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/powershell/powershell-original.svg" alt="PowerShell" title="PowerShell" /><p><strong>PowerShell</strong></p></div>
             <div><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="Git" title="Git" /><p><strong>Git</strong></p></div>
         </div>
-    </section>
+        <h2>Soft Skills</h2>
+        <ul>
+            <li><strong>Effective Communication: </strong>Member of the Debate Society with strong verbal and written communication skills; experienced in presenting complex ideas clearly in both academic and team settings.</li>
+            <li><strong>Leadership and Coordination: </strong>Served as Student Coordinator of the Bioinfo Club, organizing events and guiding peers — demonstrating initiative, responsibility, and people management.</li>
+            <li><strong>Creative Thinking & Problem Solving: </strong> Combines a logical programming mindset with creativity from art and design to find innovative solutions in bioinformatics and technical projects.</li>
+            <li><strong>Team Collaboration & Adaptability: </strong> Worked across diverse teams during internships and club activities, adapting quickly to different roles and contributing meaningfully to group goals.</li>
+            <li><strong>Time Management & Multitasking: </strong> Successfully balanced academics, internships, club responsibilities, and creative hobbies — showcasing strong organizational and prioritization skills.</li>
+        </ul>
+    </div>
+</section>
 
-    <section class="fade-in">
-        <h2><b>Experience</b></h2>
+<section id="projects" class="tab-content">
+    <div class="overlay">
+        <h2>Projects</h2>
+        <ul>
+            <li><strong>RNA Sequencing Pipeline:</strong> <a href="https://github.com/nilaysriv/RNA-seq-pipeline">GitHub Repo</a></li>
+            <li><strong>Arch Linux Deployment Script:</strong> <a href="https://github.com/nilaysriv/Arch-2024-FA506QM">GitHub Repo</a></li>
+            <li><strong>Microbial Analysis Pipeline:</strong> <a href="https://github.com/nilaysriv/Microbial-analysis-pipeline">GitHub Repo</a></li>
+            <li><strong>Add Text to Image with Python:</strong> <a href="https://github.com/nilaysriv/Add-Text-to-Image-with-Python">GitHub Repo</a></li>
+        </ul>
+
+        <h2>Awards and Certificates</h2>
+        <ul>
+            <li><strong>Volunteered for Umeed NGO: </strong>Worked with government schools as a teacher for English and Mathematics</li>
+            <li><strong>Debate and Literary Society: </strong>Participated in various debate competitions and literary events as a member of DebSoc in my University</li>
+            <li><strong>Bio-Code-Athon: </strong> Won the first prize for designing a CLI-based Hospital Management Software as a project for my Bioinformatics Club</li>
+            <li><strong>Student Co-ordinator: </strong> Student Co-Ordinator at my University Bioinformatics Club Praedictio</li>
+        </ul>
+    </div>
+</section>
+
+<section id="experience" class="tab-content">
+    <div class="overlay">
+        <h2>Experience</h2>
         <ul>
             <li><strong>Summer Intern</strong> at UrbanFT (May 2025 – )</li>
-            <li><strong>Student Intern</strong> at SBDA Lab (May 2024 – June 2024)</li>
-            <li><strong>Intern</strong> at Prevealth (Jan 2024 – April 2024)</li>
+            <li><strong>Student Intern</strong> at Systems Biology and Data Analysis Lab (May–June 2024)</li>
+            <li><strong>Intern</strong> at Prevealth (Jan–April 2024)</li>
         </ul>
-    </section>
+    </div>
+</section>
 
-    <section class="fade-in">
-        <h2>Education</h2>
-        <p id="education">B.Tech in Bioinformatics (2022 – )</p>
-    </section>
-
-    <section class="fade-in">
-        <h2>Projects</h2>
-        <ul id="projects">
-            <li><strong>RNA Sequencing Pipeline: </strong><a href="https://github.com/nilaysriv/RNA-seq-pipeline">GitHub Repo</a></li>
-            <li><strong>Arch Linux Deployment Script: </strong><a href="https://github.com/nilaysriv/Arch-2024-FA506QM">GitHub Repo</a></li>
-            <li><strong>Microbial Analysis Pipeline: </strong><a href="https://github.com/nilaysriv/Microbial-analysis-pipeline">GitHub Repo</a></li>
-            <li><strong>Add-Text-to-Image-with-Python: </strong><a href="https://github.com/nilaysriv/Add-Text-to-Image-with-Python">GitHub Repo</a></li>
-        </ul>
-    </section>
-</main>
-
-<footer>
-    <p>© 2025 Nilay Rakesh • Built with HTML, CSS & JavaScript</p>
-</footer>
-
-<a href="mailto:nilayrakesh74@gmail.com" class="contact-float">✉ Contact Me</a>
+<section id="artworks" class="tab-content">
+    <div class="overlay">
+        <h2>Artworks</h2>
+        <div class="art-grid">
+            <img src="images/art0.jpg" alt="My Setup" />
+            <img src="images/art1.jpg" alt="Drawing 1" />
+            <img src="images/art2.jpg" alt="Drawing 2" />
+            <img src="images/art3.jpg" alt="Drawing 3" />
+            <img src="images/art4.jpg" alt="Drawing 4" />
+            <img src="images/art5.jpg" alt="Drawing 4" />
+            <img src="images/art6.jpg" alt="Drawing 4" />
+            <img src="images/art7.jpg" alt="Drawing 4" />
+            <img src="images/art8.jpg" alt="Drawing 4" />
+            <img src="images/art9.jpg" alt="Drawing 4" />
+            <img src="images/art10.jpg" alt="Drawing 4" />
+            <img src="images/art11.jpg" alt="Drawing 4" />
+            <img src="images/art12.jpg" alt="Drawing 4" />
+            <img src="images/art13.jpg" alt="Drawing 4" />
+            <img src="images/art14.jpg" alt="Drawing 4" />
+            <img src="images/art15.jpg" alt="Drawing 4" />
+            <img src="images/art16.jpg" alt="Drawing 4" />
+            <img src="images/art17.jpg" alt="Drawing 4" />
+            <img src="images/art18.jpg" alt="Drawing 4" />
+            <img src="images/art19.jpg" alt="Drawing 4" />
+            <img src="images/art20.jpg" alt="Drawing 4" />
+        </div>
+    </div>
+</section>
 
 <script src="script.js"></script>
 </body>
