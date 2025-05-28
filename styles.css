@@ -2,6 +2,7 @@ body {
     margin: 0;
     font-family: 'Raleway', sans-serif;
     transition: background-color 0.3s, color 0.3s;
+    background-color: #000000;
 }
 .inline-icon {
     height: 1em; /* Matches the current font size */
@@ -9,14 +10,37 @@ body {
 }
 .navbar {
     display: flex;
-    justify-content: left;
+    justify-content: space-between; /* Separates logo and buttons */
+    align-items: center;
     gap: 1rem;
-    padding: 1rem;
+    padding: 1rem 2rem;
     background-color: #000000;
     position: sticky;
     top: 0;
     z-index: 1000;
     backdrop-filter: blur(5px);
+}
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-name {
+    color: #eae2b7;
+    font-weight: 700;
+    font-size: 1.2rem;
+    white-space: nowrap;
+}
+
+.navbar-left img.weblogo {
+    height: 40px;
+    border-radius: 50%;
+}
+
+.navbar-right {
+    display: flex;
+    gap: 1rem;
 }
 
 .navbar button {
@@ -28,6 +52,7 @@ body {
     cursor: pointer;
     font-weight: 600;
 }
+
 
 .navbar button:hover {
     background: #c44900;
@@ -45,13 +70,20 @@ body {
 .floating-buttons button {
     padding: 0.6rem 1rem;
     border: none;
-    border-radius: 15px;
+    border-radius: 25px;
     background: #c44900;
     color: #eae2b7;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 700;
+    font-size: 1rem;
+}
+a {
+    text-decoration: none;
 }
 
+a:hover {
+    text-decoration: underline; /* Optional: adds underline only on hover */
+}
 .tab-content {
     display: none;
     padding: 4rem 2rem;
