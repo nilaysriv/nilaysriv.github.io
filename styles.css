@@ -2,57 +2,53 @@ body {
     margin: 0;
     font-family: 'Raleway', sans-serif;
     transition: background-color 0.3s, color 0.3s;
-    background-color: #000000;
 }
+
 .inline-icon {
-    height: 1em; /* Matches the current font size */
-    vertical-align: middle; /* Aligns it nicely with the text */
+    height: 1em;
+    vertical-align: middle;
 }
+
 .navbar {
     display: flex;
-    justify-content: space-between; /* Separates logo and buttons */
+    justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    padding: 1rem 2rem;
+    flex-wrap: wrap;
+    padding: 1rem;
     background-color: #000000;
     position: sticky;
     top: 0;
     z-index: 1000;
     backdrop-filter: blur(5px);
 }
+
 .navbar-left {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-.nav-name {
-    color: #eae2b7;
-    font-weight: 700;
-    font-size: 1.2rem;
-    white-space: nowrap;
+#weblogo {
+    height: 30px;
 }
 
-.navbar-left img.weblogo {
-    height: 40px;
-    border-radius: 50%;
-}
-
-.navbar-right {
+.navbar-buttons {
     display: flex;
-    gap: 1rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
 }
 
 .navbar button {
-    padding: 0.6rem 1rem;
+    padding: 0.5rem 0.8rem;
     border: none;
     border-radius: 15px;
     background: #e76f51;
     color: #eae2b7;
     cursor: pointer;
     font-weight: 600;
+    white-space: nowrap;
 }
-
 
 .navbar button:hover {
     background: #c44900;
@@ -65,28 +61,22 @@ body {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    z-index: 1001;
 }
 
 .floating-buttons button {
     padding: 0.6rem 1rem;
     border: none;
-    border-radius: 25px;
+    border-radius: 15px;
     background: #c44900;
     color: #eae2b7;
     cursor: pointer;
-    font-weight: 700;
-    font-size: 1rem;
-}
-a {
-    text-decoration: none;
+    font-weight: 600;
 }
 
-a:hover {
-    text-decoration: underline; /* Optional: adds underline only on hover */
-}
 .tab-content {
     display: none;
-    padding: 4rem 2rem;
+    padding: 4rem 1.5rem;
     min-height: 100vh;
 }
 
@@ -103,8 +93,13 @@ a:hover {
     margin: auto;
 }
 
-.overlay a{
-    color: #e76f51
+.overlay a {
+    color: #e76f51;
+    text-decoration: none;
+}
+
+.overlay a:hover {
+    text-decoration: underline;
 }
 
 h1, h2 {
@@ -112,7 +107,7 @@ h1, h2 {
 }
 
 .bio {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     line-height: 1.6;
 }
 
@@ -131,7 +126,7 @@ h1, h2 {
 
 .art-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 1rem;
 }
 
@@ -162,7 +157,30 @@ h1, h2 {
     background: url('images/bg-artworks.jpg') center/cover no-repeat fixed;
 }
 
-@media (max-width: 600px) {
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar-buttons {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .floating-buttons {
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .overlay {
+        padding: 1.5rem;
+    }
+
     .grid-icons {
         grid-template-columns: repeat(3, 1fr);
     }
@@ -170,9 +188,20 @@ h1, h2 {
     .art-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-    .grid-icons img {
-        width: 50px;
-        height: 50px;
+
+    h1 {
+        font-size: 1.6rem;
     }
 
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .bio {
+        font-size: 1rem;
+    }
+
+    #weblogo {
+        height: 24px;
+    }
 }
