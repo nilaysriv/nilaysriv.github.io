@@ -2,6 +2,7 @@ body {
     margin: 0;
     font-family: 'Raleway', sans-serif;
     transition: background-color 0.3s, color 0.3s;
+    background-color: #000000;
 }
 
 .inline-icon {
