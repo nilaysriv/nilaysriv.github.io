@@ -1,7 +1,7 @@
 ```markdown
 # Nilay Rakesh - Developer Portfolio
 
-This is the personal portfolio website of **Nilay Rakesh**, a B.Tech Bioinformatics student with a strong background in programming, data analysis, and computational biology. This site showcases my skills, experience, and selected projects in a sleek, modern interface.
+This is the personal portfolio website of **Nilay**, a B.Tech Bioinformatics student with a strong background in programming, data analysis, and computational biology. This site showcases my skills, experience, and selected projects in a sleek, modern interface.
 
 ## 🌐 Live Demo
 [View Portfolio](https://nilaysriv.github.io/)
@@ -11,7 +11,7 @@ This is the personal portfolio website of **Nilay Rakesh**, a B.Tech Bioinformat
 ## ✨ Features
 
 - **Responsive Design**
-- **AMOLED black theme** with modern color palette and support for light theme
+- *Modern color palette*
 - **Custom grid layout** for skills with icons
 - Smooth hover effects and clean sectioning
 - Built using **HTML5, CSS3, JavaScript**
@@ -67,4 +67,3 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-Would you like me to include installation or deployment instructions (e.g., for GitHub Pages)?
