@@ -1,4 +1,3 @@
-```markdown
 # Nilay Rakesh - Developer Portfolio
 
 This is the personal portfolio website of **Nilay**, a B.Tech Bioinformatics student with a strong background in programming, data analysis, and computational biology. This site showcases my skills, experience, and selected projects in a sleek, modern interface.
