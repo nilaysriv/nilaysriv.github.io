@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Admin } from './admin/Admin'
 import { parseContent, type Content } from './content'
 import { PageView } from './PageView'
 import { pageFor } from './route'
@@ -70,5 +71,5 @@ function Site() {
 
 export function App() {
   const hash = useHash()
-  return hash === '#/admin' ? <p className="status">admin: not built yet</p> : <Site />
+  return hash === '#/admin' ? <Admin /> : <Site />
 }

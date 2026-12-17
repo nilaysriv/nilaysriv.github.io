@@ -55,3 +55,17 @@ input, select, textarea { font-size: 16px; min-width: 0; }
   .blocks.columns-2 { grid-template-columns: minmax(0, 1fr); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* admin */
+fieldset { border: 0; padding: 0; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; color: var(--muted); }
+textarea { resize: vertical; field-sizing: content; max-height: 50dvh; }
+summary { cursor: pointer; line-height: 44px; }
+.row { border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+.row-buttons, .actions, .colors { display: flex; flex-wrap: wrap; gap: 8px; }
+.row-buttons button { min-width: 44px; }
+.image-row img { width: 96px; height: 96px; object-fit: cover; border-radius: 4px; }
+.colors label { display: flex; flex-direction: column; align-items: center; }
+.colors input { width: 56px; padding: 4px; }
+.login { max-width: 480px; display: flex; flex-direction: column; gap: 8px; }
+.log-panel { padding: 8px 16px; margin-bottom: 8px; white-space: pre-wrap; }
