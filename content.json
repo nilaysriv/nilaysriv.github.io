@@ -5,7 +5,8 @@
     "panel": "#0d1117",
     "text": "#e6edf3",
     "accent": "#3fb950",
-    "muted": "#8b949e"
+    "muted": "#8b949e",
+    "glow": ["#58a6ff", "#bc8cff", "#3fb950"]
   },
   "pages": [
     {
