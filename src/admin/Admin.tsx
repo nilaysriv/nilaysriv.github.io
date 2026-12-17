@@ -149,12 +149,17 @@ export function Admin() {
     }
   })
 
-  // Compares against what is published now, so another device's uploads are not removed.
-  const cleanup = () => run(async () => {
+  const findUnused = async () => {
     const live = await client.load()
-    const dead = unused(await client.listUploads(), live.content)
-    if (!dead.length) return say('no unused uploads')
-    if (!confirm(`Delete ${dead.length} uploads that no published page uses?`)) return
+    return unused(await client.listUploads(), live.content, Date.now())
+  }
+
+  const cleanup = () => run(async () => {
+    const found = await findUnused()
+    if (!found.length) return say('no unused uploads older than 30 days')
+    if (!confirm(`Delete ${found.length} uploads that no published page uses?`)) return
+    // Checked again: another device may have published while the question was open.
+    const dead = await findUnused()
     for (const file of dead) await client.remove(file.path, file.sha)
     say(`deleted ${dead.length} unused uploads`)
   })

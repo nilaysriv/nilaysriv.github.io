@@ -64,7 +64,7 @@ expect(parseContent(seed).pages.map(p => p.slug)).toEqual(['home','skills','expe
 // plus: the seed contains no phone number
 ```
 - [ ] Run `npm test`; expect FAIL.
-- [ ] Implement, and write `content.json` from `C:\Users\Niley\Downloads\Nilay Rakesh Resume.docx`: home (summary text; links: email, LinkedIn, GitHub, plus Instagram and Spotify from `index.html`), skills (tags), experience (timeline, all four roles and the award), projects (the two, with links), education, artworks (21 images as `uploads/artN.jpg`). Copy `images/art*.jpg` to `content/uploads/` and `images/fox.png` to `content/`.
+- [ ] Implement, and write `content.json` from `Nilay Rakesh Resume.docx`: home (summary text; links: email, LinkedIn, GitHub, plus Instagram and Spotify from `index.html`), skills (tags), experience (timeline, all four roles and the award), projects (the two, with links), education, artworks (21 images as `uploads/artN.jpg`). Copy `images/art*.jpg` to `content/uploads/` and `images/fox.png` to `content/`.
 - [ ] Run `npm test`; expect PASS. Commit.
 
 ### Task 2: Terminal commands

@@ -41,7 +41,7 @@ const blocks: Record<Block['type'], Check> = {
   tags: shape({ groups: list(shape({ label: str, tags: list(str) })) }),
   timeline: shape({ entries: list(shape({ role: str, org: str, period: str, bullets: list(str) })) }),
   links: shape({ links: list(shape({ label: str, url })) }),
-  gallery: shape({ images: list(shape({ src: str, alt: str })) }),
+  gallery: shape({ images: list(shape({ src: (v, p) => upload(v, p), alt: str })) }),
 }
 
 const block: Check = (v, p) => {
@@ -51,6 +51,7 @@ const block: Check = (v, p) => {
   blocks[b!.type as Block['type']](v, p)
 }
 
+const upload: Check = (v, p) => { if (typeof v !== 'string' || !/^uploads\/[\w.-]+$/.test(v)) fail(p, 'src must be a file in uploads/') }
 const colour: Check = (v, p) => { if (typeof v !== 'string' || !/^#[0-9a-f]{6}$/i.test(v)) fail(p, 'expected a colour like #1a2b3c') }
 
 const glow: Check = (v, p) => {

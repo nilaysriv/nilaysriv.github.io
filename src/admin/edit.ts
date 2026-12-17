@@ -27,8 +27,14 @@ export function tidy(content: Content): Content {
   return { ...content, pages: content.pages.map((p) => ({ ...p, blocks: p.blocks.map(tidyBlock) })) }
 }
 
-// A file counts as used if any part of the published content mentions its path.
-export function unused<T extends { path: string }>(files: T[], content: Content): T[] {
+const GRACE_MS = 30 * 86_400_000
+
+// A file counts as used if the published content mentions its path. Recent uploads are
+// spared too: a draft on another device may use them without having published yet.
+export function unused<T extends { path: string }>(files: T[], content: Content, now: number): T[] {
   const text = JSON.stringify(content)
-  return files.filter((f) => !text.includes(f.path))
+  return files.filter((f) => {
+    const uploaded = Number(/^uploads\/(\d{13})-/.exec(f.path)?.[1] ?? 0)
+    return now - uploaded > GRACE_MS && !text.includes(f.path)
+  })
 }

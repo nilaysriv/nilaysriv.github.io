@@ -27,7 +27,7 @@ export async function prepareImage(file: File, max = 1600): Promise<{ data: stri
   const bitmap = await createImageBitmap(file).catch(async () => {
     if (kind !== 'heic') throw bad
     // Only Safari reads HEIC itself; other browsers load a converter on demand.
-    const { heicTo } = await import('heic-to')
+    const { heicTo } = await import('heic-to/csp')
     return createImageBitmap(await heicTo({ blob: file, type: 'image/jpeg', quality: 0.9 }))
   })
   const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height))

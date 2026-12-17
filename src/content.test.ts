@@ -50,3 +50,11 @@ test('the admin address is reserved and glow colours are checked', () => {
   expect(() => parseContent(withPages([{ ...home, slug: 'admin' }]))).not.toThrow()
   expect(() => parseContent({ ...fixture, theme: { ...theme, glow: ['#000000', 'blue', '#ffffff'] } })).toThrow(/glow/)
 })
+
+test('gallery images must be files in uploads', () => {
+  const gallery = (src: string) => withPages([{ ...home, blocks: [{ type: 'gallery', images: [{ src, alt: '' }] }] }])
+  expect(() => parseContent(gallery('uploads/1-a_b.jpg'))).not.toThrow()
+  for (const src of ['https://evil.example/x.png', '/evil.example/x.png', 'uploads/../x.png']) {
+    expect(() => parseContent(gallery(src))).toThrow(/src/)
+  }
+})
