@@ -1,0 +1,305 @@
+{
+  "name": "Nilay Rakesh",
+  "theme": {
+    "bg": "#000000",
+    "panel": "#0d1117",
+    "text": "#e6edf3",
+    "accent": "#3fb950",
+    "muted": "#8b949e"
+  },
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "columns": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "title": "Full Stack and DevOps Engineer · New Delhi",
+          "body": "Software engineer with over a year at one company, building internal web apps and the cloud setup they run on. Works in React, TypeScript, Django and NestJS, and in Docker, Kubernetes, Terraform and CI/CD on AWS."
+        },
+        {
+          "type": "links",
+          "title": "Contact",
+          "links": [
+            {
+              "label": "Email",
+              "url": "mailto:nilayrakesh74@gmail.com"
+            },
+            {
+              "label": "LinkedIn",
+              "url": "https://linkedin.com/in/nilay-rakesh"
+            },
+            {
+              "label": "GitHub",
+              "url": "https://github.com/nilaysriv"
+            },
+            {
+              "label": "Instagram",
+              "url": "https://instagram.com/nilay_srv"
+            },
+            {
+              "label": "Spotify",
+              "url": "https://open.spotify.com/user/nilayrakesh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "skills",
+      "title": "Skills",
+      "columns": 1,
+      "blocks": [
+        {
+          "type": "tags",
+          "groups": [
+            {
+              "label": "Frontend",
+              "tags": [
+                "React",
+                "TypeScript",
+                "JavaScript",
+                "Tailwind CSS",
+                "Vite"
+              ]
+            },
+            {
+              "label": "Backend",
+              "tags": [
+                "Python",
+                "Django REST Framework",
+                "NestJS",
+                "Node.js",
+                "PostgreSQL",
+                "Redis",
+                "Celery",
+                "Kafka",
+                "WebSockets"
+              ]
+            },
+            {
+              "label": "DevOps and cloud",
+              "tags": [
+                "AWS EKS",
+                "AWS EC2",
+                "AWS S3",
+                "AWS IAM",
+                "Kubernetes",
+                "Helm",
+                "Terraform",
+                "Docker",
+                "GitHub Actions",
+                "Nginx",
+                "Linux",
+                "Prometheus",
+                "Grafana",
+                "Loki"
+              ]
+            },
+            {
+              "label": "Testing",
+              "tags": [
+                "pytest",
+                "Vitest"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "experience",
+      "title": "Experience",
+      "columns": 1,
+      "blocks": [
+        {
+          "type": "timeline",
+          "entries": [
+            {
+              "role": "Software Engineer",
+              "org": "Hinduja Renewables, Delhi",
+              "period": "Jun 2026 – Present",
+              "bullets": [
+                "Built six internal web apps on my own with Django REST Framework, React and PostgreSQL, for billing, procurement approvals, land acquisition, grid penalties, risk and payroll.",
+                "Worked in a team of five on a plant monitoring platform in TypeScript (React and NestJS), where I built user access, the API gateway, data health checks and weather forecasting.",
+                "Set up its AWS infrastructure with Terraform and Helm: EKS for dev, staging and production, autoscaling, backups with point-in-time restore, and monitoring with Prometheus, Grafana and Loki.",
+                "Reduced AWS costs by moving to Spot and ARM (Graviton) nodes, turning dev and staging off outside office hours, and right-sizing workloads.",
+                "Built the GitHub Actions pipelines that test and deploy all of these apps. On the newest platform, every image is scanned and signed before release.",
+                "Connected apps to SAP and Microsoft sign-in, added live updates over WebSockets, and wrote over 1,600 automated tests.",
+                "Received the company's Impact Award in 2026 for immediate impact and execution."
+              ]
+            },
+            {
+              "role": "Engineer Intern",
+              "org": "Hinduja Renewables, Delhi",
+              "period": "Dec 2025 – May 2026",
+              "bullets": []
+            },
+            {
+              "role": "Summer Intern, Python and SQL",
+              "org": "Urban FT",
+              "period": "May – Jul 2025",
+              "bullets": []
+            },
+            {
+              "role": "Intern",
+              "org": "Prevealth",
+              "period": "Jan – Apr 2024",
+              "bullets": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "title": "Projects",
+      "columns": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "title": "Home server",
+          "body": "About 40 self-hosted services on one Linux machine with Docker Compose, GPU workloads, and remote access through Cloudflare Tunnel and Tailscale."
+        },
+        {
+          "type": "links",
+          "links": [
+            {
+              "label": "home-server-config",
+              "url": "https://github.com/nilaysriv/home-server-config"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Reproducible Linux setups",
+          "body": "Scripts that rebuild a Fedora or Arch desktop from scratch, including about 2,900 packages and services."
+        },
+        {
+          "type": "links",
+          "links": [
+            {
+              "label": "dotfiles",
+              "url": "https://github.com/nilaysriv/dotfiles"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "education",
+      "title": "Education",
+      "columns": 1,
+      "blocks": [
+        {
+          "type": "timeline",
+          "entries": [
+            {
+              "role": "B.Tech in Bioinformatics",
+              "org": "Amity University",
+              "period": "2022 – 2026",
+              "bullets": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "artworks",
+      "title": "Artworks",
+      "columns": 1,
+      "blocks": [
+        {
+          "type": "gallery",
+          "images": [
+            {
+              "src": "uploads/art0.jpg",
+              "alt": "My setup"
+            },
+            {
+              "src": "uploads/art1.jpg",
+              "alt": "Drawing 1"
+            },
+            {
+              "src": "uploads/art2.jpg",
+              "alt": "Drawing 2"
+            },
+            {
+              "src": "uploads/art3.jpg",
+              "alt": "Drawing 3"
+            },
+            {
+              "src": "uploads/art4.jpg",
+              "alt": "Drawing 4"
+            },
+            {
+              "src": "uploads/art5.jpg",
+              "alt": "Drawing 5"
+            },
+            {
+              "src": "uploads/art6.jpg",
+              "alt": "Drawing 6"
+            },
+            {
+              "src": "uploads/art7.jpg",
+              "alt": "Drawing 7"
+            },
+            {
+              "src": "uploads/art8.jpg",
+              "alt": "Drawing 8"
+            },
+            {
+              "src": "uploads/art9.jpg",
+              "alt": "Drawing 9"
+            },
+            {
+              "src": "uploads/art10.jpg",
+              "alt": "Drawing 10"
+            },
+            {
+              "src": "uploads/art11.jpg",
+              "alt": "Drawing 11"
+            },
+            {
+              "src": "uploads/art12.jpg",
+              "alt": "Drawing 12"
+            },
+            {
+              "src": "uploads/art13.jpg",
+              "alt": "Drawing 13"
+            },
+            {
+              "src": "uploads/art14.jpg",
+              "alt": "Drawing 14"
+            },
+            {
+              "src": "uploads/art15.jpg",
+              "alt": "Drawing 15"
+            },
+            {
+              "src": "uploads/art16.jpg",
+              "alt": "Drawing 16"
+            },
+            {
+              "src": "uploads/art17.jpg",
+              "alt": "Drawing 17"
+            },
+            {
+              "src": "uploads/art18.jpg",
+              "alt": "Drawing 18"
+            },
+            {
+              "src": "uploads/art19.jpg",
+              "alt": "Drawing 19"
+            },
+            {
+              "src": "uploads/art20.jpg",
+              "alt": "Drawing 20"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
