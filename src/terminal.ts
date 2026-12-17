@@ -4,7 +4,7 @@ import { THEMES } from './themes'
 export type Action =
   | { kind: 'print'; lines: string[] }
   | { kind: 'go'; slug: string }
-  | { kind: 'theme'; name: keyof typeof THEMES }
+  | { kind: 'theme'; name: keyof typeof THEMES | 'default' }
   | { kind: 'open'; url: string }
   | { kind: 'clear' }
 
@@ -31,13 +31,13 @@ export function run(input: string, content: Content): Action {
     case '': return print()
     case 'help':
       return print('ls            list pages', 'cd <page>     go to a page', 'cat <page>    print a page',
-        `theme <name>  ${Object.keys(THEMES).join(' | ')}`, 'open <link>   open a link', 'clear         clear output')
+        `theme <name>  default | ${Object.keys(THEMES).join(' | ')}`, 'open <link>   open a link', 'clear         clear output')
     case 'ls': return print(...content.pages.map((p) => p.slug))
     case 'cd': return page ? { kind: 'go', slug: page.slug } : print(`cd: no such page: ${arg}`)
     case 'cat': return page ? print(...page.blocks.flatMap(textOf)) : print(`cat: no such page: ${arg}`)
     case 'theme':
-      return Object.hasOwn(THEMES, arg)
-        ? { kind: 'theme', name: arg as keyof typeof THEMES }
+      return arg === 'default' || arg === 'default' || Object.hasOwn(THEMES, arg)
+        ? { kind: 'theme', name: arg as keyof typeof THEMES | 'default' }
         : print(`theme: try ${Object.keys(THEMES).join(', ')}`)
     case 'open': {
       const links = content.pages.flatMap((p) => p.blocks.flatMap((b) => (b.type === 'links' ? b.links : [])))

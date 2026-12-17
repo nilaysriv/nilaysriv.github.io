@@ -70,3 +70,9 @@ test('latestRun returns the newest deploy run, or null', async () => {
   expect(await fake(200, { workflow_runs: [run] }).client.latestRun()).toEqual({ status: 'completed', conclusion: 'success', url: 'u' })
   expect(await fake(200, { workflow_runs: [] }).client.latestRun()).toBeNull()
 })
+
+test('a failed upload is not reported as a content conflict', async () => {
+  const error = await fake(409).client.upload('1-a.jpg', 'QUJD').catch((e: Error) => e)
+  expect(error).not.toBeInstanceOf(ConflictError)
+  expect((error as Error).message).toMatch(/409/)
+})

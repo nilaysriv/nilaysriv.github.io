@@ -3,9 +3,9 @@ import type { Content } from './content'
 import { run } from './terminal'
 import type { THEMES } from './themes'
 
-const CHIPS = ['help', 'ls', 'clear', 'theme amoled', 'theme dracula', 'theme matrix', 'theme light']
+const CHIPS = ['help', 'ls', 'clear', 'theme default', 'theme amoled', 'theme dracula', 'theme matrix', 'theme light']
 
-export function TerminalBar({ content, onTheme }: { content: Content; onTheme: (name: keyof typeof THEMES) => void }) {
+export function TerminalBar({ content, onTheme }: { content: Content; onTheme: (name: keyof typeof THEMES | 'default') => void }) {
   const [input, setInput] = useState('')
   const [output, setOutput] = useState<string[]>([])
   const log = useRef<HTMLPreElement>(null)

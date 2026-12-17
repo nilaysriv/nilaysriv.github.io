@@ -5,6 +5,7 @@ import { PageView } from '../PageView'
 import { applyTheme } from '../theme'
 import { THEMES } from '../themes'
 import { BlockEditor, emptyBlock, Field, RowButtons } from './BlockEditor'
+import { watchDeploy } from './deploy'
 import { move, removePage, tidy } from './edit'
 import { resizeToJpeg } from './image'
 
@@ -16,7 +17,6 @@ const BLOCK_TYPES: Block['type'][] = ['text', 'list', 'tags', 'timeline', 'links
 interface Draft { content: Content; sha: string; dirty: boolean }
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e))
-const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 export function Admin() {
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN) ?? '')
@@ -124,24 +124,14 @@ export function Admin() {
     }
   })
 
+  // Resolves once the build is dispatched; watching it must not keep the editor locked.
   const deploy = async () => {
     setRetry(true)
     const before = await client.latestRun()
     await client.deploy()
     setRetry(false)
     say('build started')
-    let last = ''
-    for (let i = 0; i < 60; i++) {
-      await sleep(5000)
-      const current = await client.latestRun()
-      if (!current || current.url === before?.url) continue
-      if (current.status !== last) say(`pipeline: ${(last = current.status)}`)
-      if (current.status === 'completed') {
-        say(current.conclusion === 'success' ? '✔ live' : `✘ ${current.conclusion}: ${current.url} (previous site is still live)`)
-        return
-      }
-    }
-    say('still running: check the Actions tab on GitHub')
+    void watchDeploy(client, before?.url, say)
   }
 
   const publish = () => run(async () => {

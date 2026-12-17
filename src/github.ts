@@ -30,7 +30,7 @@ export function createClient(token: string, fetchFn: typeof fetch = fetch.bind(g
     if (res.status === 403 || res.status === 404) {
       throw new Error(`GitHub: token lacks access (${res.status}). It needs Contents and Actions read/write on ${REPO}.`)
     }
-    if (init.method === 'PUT' && (res.status === 409 || res.status === 422)) {
+    if (path === '/contents/content.json' && init.method === 'PUT' && (res.status === 409 || res.status === 422)) {
       throw new ConflictError('GitHub: content changed since it was loaded. Copy your changes, then reload.')
     }
     if (!res.ok) throw new Error(`GitHub: HTTP ${res.status}`)

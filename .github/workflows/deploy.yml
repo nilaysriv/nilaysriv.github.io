@@ -28,6 +28,7 @@ jobs:
         with:
           ref: content
           path: content
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 24

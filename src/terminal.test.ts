@@ -29,3 +29,7 @@ test('help, clear, empty and unknown', () => {
   expect(run('', c)).toEqual(print())
   expect(run('rm -rf /', c)).toEqual(print('command not found: rm (try help)'))
 })
+
+test('theme default returns to the owner colours', () => {
+  expect(run('theme default', c)).toEqual({ kind: 'theme', name: 'default' })
+})

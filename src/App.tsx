@@ -61,7 +61,8 @@ function Site() {
       <TerminalBar
         content={content}
         onTheme={(name) => {
-          localStorage.setItem('theme', name)
+          if (name === 'default') localStorage.removeItem('theme')
+          else localStorage.setItem('theme', name)
           setThemeName(name)
         }}
       />
