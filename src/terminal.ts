@@ -53,6 +53,7 @@ export function run(input: string, content: Content): Action {
       return hit ? { kind: 'open', url: hit.url } : print(`open: no such link: ${arg}`)
     }
     case 'clear': return { kind: 'clear' }
+    case 'admin-controls': return { kind: 'go', slug: 'admin-controls' }
     default: return print(`command not found: ${cmd} (try help)`)
   }
 }

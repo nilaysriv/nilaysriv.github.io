@@ -32,8 +32,7 @@ test('the content being published is valid', () => {
   expect(() => parseContent(live)).not.toThrow()
 })
 
-test('rejects the reserved address and colours that are not hex', () => {
-  expect(() => parseContent(withPages([{ ...home, slug: 'admin' }]))).toThrow(/admin/)
+test('rejects colours that are not hex', () => {
   expect(() => parseContent({ ...fixture, theme: { ...theme, bg: 'red' } })).toThrow(/theme\.bg/)
 })
 
@@ -44,4 +43,10 @@ test('a half-finished draft is restorable, a damaged one is not', () => {
   expect(readDraft(JSON.stringify({ content: { name: 'x' }, sha: 'a' }))).toBeNull()
   expect(readDraft(JSON.stringify({ content: half }))).toBeNull()
   expect(readDraft(null)).toBeNull()
+})
+
+test('the admin address is reserved and glow colours are checked', () => {
+  expect(() => parseContent(withPages([{ ...home, slug: 'admin-controls' }]))).toThrow(/reserved/)
+  expect(() => parseContent(withPages([{ ...home, slug: 'admin' }]))).not.toThrow()
+  expect(() => parseContent({ ...fixture, theme: { ...theme, glow: ['#000000', 'blue', '#ffffff'] } })).toThrow(/glow/)
 })

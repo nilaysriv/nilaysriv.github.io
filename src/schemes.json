@@ -5,7 +5,12 @@
   "panel": "#2e2e2e",
   "text": "#bcbcbc",
   "accent": "#5f875f",
-  "muted": "#888888"
+  "muted": "#888888",
+  "glow": [
+   "#5f87af",
+   "#5f5f87",
+   "#5f8787"
+  ]
  },
  "ayu-dark": {
   "family": "ayu",
@@ -13,7 +18,12 @@
   "panel": "#14171c",
   "text": "#bfbdb6",
   "accent": "#7fd962",
-  "muted": "#80807d"
+  "muted": "#80807d",
+  "glow": [
+   "#53bdfa",
+   "#cda1fa",
+   "#90e1c6"
+  ]
  },
  "ayu-light": {
   "family": "ayu",
@@ -21,7 +31,12 @@
   "panel": "#f0f1f3",
   "text": "#5c6166",
   "accent": "#9e75c7",
-  "muted": "#5c6166"
+  "muted": "#5c6166",
+  "glow": [
+   "#3199e1",
+   "#9e75c7",
+   "#46ba94"
+  ]
  },
  "ayu-mirage": {
   "family": "ayu",
@@ -29,7 +44,12 @@
   "panel": "#282c37",
   "text": "#cccac2",
   "accent": "#87d96c",
-  "muted": "#8f908f"
+  "muted": "#8f908f",
+  "glow": [
+   "#6dcbfa",
+   "#dabafa",
+   "#90e1c6"
+  ]
  },
  "catppuccin-frappe": {
   "family": "catppuccin",
@@ -37,7 +57,12 @@
   "panel": "#383c4f",
   "text": "#c6d0f5",
   "accent": "#a6d189",
-  "muted": "#9299b8"
+  "muted": "#9299b8",
+  "glow": [
+   "#8caaee",
+   "#f4b8e4",
+   "#81c8be"
+  ]
  },
  "catppuccin-latte": {
   "family": "catppuccin",
@@ -45,7 +70,12 @@
   "panel": "#e7e9ee",
   "text": "#4c4f69",
   "accent": "#1e66f5",
-  "muted": "#6d6f85"
+  "muted": "#6d6f85",
+  "glow": [
+   "#1e66f5",
+   "#ea76cb",
+   "#179299"
+  ]
  },
  "catppuccin-macchiato": {
   "family": "catppuccin",
@@ -53,7 +83,12 @@
   "panel": "#2c3043",
   "text": "#cad3f5",
   "accent": "#a6da95",
-  "muted": "#9097b4"
+  "muted": "#9097b4",
+  "glow": [
+   "#8aadf4",
+   "#f5bde6",
+   "#8bd5ca"
+  ]
  },
  "catppuccin-mocha": {
   "family": "catppuccin",
@@ -61,7 +96,12 @@
   "panel": "#272738",
   "text": "#cdd6f4",
   "accent": "#a6e3a1",
-  "muted": "#9096af"
+  "muted": "#9096af",
+  "glow": [
+   "#89b4fa",
+   "#f5c2e7",
+   "#94e2d5"
+  ]
  },
  "cobalt2-default": {
   "family": "cobalt2",
@@ -69,7 +109,12 @@
   "panel": "#1e3242",
   "text": "#ffffff",
   "accent": "#3ad900",
-  "muted": "#acb3b9"
+  "muted": "#acb3b9",
+  "glow": [
+   "#0088ff",
+   "#fb94ff",
+   "#80fcff"
+  ]
  },
  "deus-default": {
   "family": "deus",
@@ -77,7 +122,12 @@
   "panel": "#363b44",
   "text": "#eaeaea",
   "accent": "#98c379",
-  "muted": "#a8aaad"
+  "muted": "#a8aaad",
+  "glow": [
+   "#83a598",
+   "#c678dd",
+   "#70c0ba"
+  ]
  },
  "dracula-default": {
   "family": "dracula",
@@ -85,7 +135,12 @@
   "panel": "#32343f",
   "text": "#f8f8f2",
   "accent": "#50fa7b",
-  "muted": "#afb0b0"
+  "muted": "#afb0b0",
+  "glow": [
+   "#bd93f9",
+   "#ff79c6",
+   "#8be9fd"
+  ]
  },
  "dracula-soft": {
   "family": "dracula",
@@ -93,7 +148,12 @@
   "panel": "#323440",
   "text": "#f6f6f4",
   "accent": "#62e884",
-  "muted": "#aeafb2"
+  "muted": "#aeafb2",
+  "glow": [
+   "#bf9eee",
+   "#f286c4",
+   "#97e1f1"
+  ]
  },
  "everforest-dark": {
   "family": "everforest",
@@ -101,7 +161,12 @@
   "panel": "#353c41",
   "text": "#d3c6aa",
   "accent": "#a7c080",
-  "muted": "#999383"
+  "muted": "#999383",
+  "glow": [
+   "#7fbbb3",
+   "#d699b6",
+   "#83c092"
+  ]
  },
  "everforest-light": {
   "family": "everforest",
@@ -109,7 +174,12 @@
   "panel": "#f5efdd",
   "text": "#5c6a72",
   "accent": "#3a94c5",
-  "muted": "#5c6a72"
+  "muted": "#5c6a72",
+  "glow": [
+   "#3a94c5",
+   "#df69ba",
+   "#35a77c"
+  ]
  },
  "github-dark": {
   "family": "github",
@@ -117,7 +187,12 @@
   "panel": "#0c1015",
   "text": "#e6edf3",
   "accent": "#3fb950",
-  "muted": "#969ba1"
+  "muted": "#969ba1",
+  "glow": [
+   "#58a6ff",
+   "#bc8cff",
+   "#39c5cf"
+  ]
  },
  "github-dark-colorblind": {
   "family": "github",
@@ -125,7 +200,12 @@
   "panel": "#0b0e13",
   "text": "#c9d1d9",
   "accent": "#58a6ff",
-  "muted": "#838990"
+  "muted": "#838990",
+  "glow": [
+   "#58a6ff",
+   "#bc8cff",
+   "#39c5cf"
+  ]
  },
  "github-dark-dimmed": {
   "family": "github",
@@ -133,7 +213,12 @@
   "panel": "#232930",
   "text": "#adbac7",
   "accent": "#57ab5a",
-  "muted": "#7a848f"
+  "muted": "#7a848f",
+  "glow": [
+   "#539bf5",
+   "#b083f0",
+   "#39c5cf"
+  ]
  },
  "github-dark-high-contrast": {
   "family": "github",
@@ -141,7 +226,12 @@
   "panel": "#0d1015",
   "text": "#f0f3f6",
   "accent": "#26cd4d",
-  "muted": "#9c9fa3"
+  "muted": "#9c9fa3",
+  "glow": [
+   "#71b7ff",
+   "#cb9eff",
+   "#39c5cf"
+  ]
  },
  "gotham-default": {
   "family": "gotham",
@@ -149,7 +239,12 @@
   "panel": "#131a1d",
   "text": "#99d1ce",
   "accent": "#2aa889",
-  "muted": "#688d8d"
+  "muted": "#688d8d",
+  "glow": [
+   "#195466",
+   "#4e5166",
+   "#33859e"
+  ]
  },
  "gruvbox-dark": {
   "family": "gruvbox",
@@ -157,7 +252,12 @@
   "panel": "#32312f",
   "text": "#ebdbb2",
   "accent": "#98971a",
-  "muted": "#a79c82"
+  "muted": "#a79c82",
+  "glow": [
+   "#458588",
+   "#b16286",
+   "#689d6a"
+  ]
  },
  "gruvbox-dark-hard-contrast": {
   "family": "gruvbox",
@@ -165,7 +265,12 @@
   "panel": "#272928",
   "text": "#ebdbb2",
   "accent": "#98971a",
-  "muted": "#a39a7f"
+  "muted": "#a39a7f",
+  "glow": [
+   "#458588",
+   "#b16286",
+   "#689d6a"
+  ]
  },
  "gruvbox-dark-soft-contrast": {
   "family": "gruvbox",
@@ -173,7 +278,12 @@
   "panel": "#3b3936",
   "text": "#ebdbb2",
   "accent": "#98971a",
-  "muted": "#aa9f84"
+  "muted": "#aa9f84",
+  "glow": [
+   "#458588",
+   "#b16286",
+   "#689d6a"
+  ]
  },
  "gruvbox-light": {
   "family": "gruvbox",
@@ -181,7 +291,12 @@
   "panel": "#f1e8c0",
   "text": "#3c3836",
   "accent": "#458588",
-  "muted": "#625d53"
+  "muted": "#625d53",
+  "glow": [
+   "#458588",
+   "#b16286",
+   "#689d6a"
+  ]
  },
  "iceberg-dark": {
   "family": "iceberg",
@@ -189,7 +304,12 @@
   "panel": "#1f212a",
   "text": "#c6c8d1",
   "accent": "#b4be82",
-  "muted": "#888a93"
+  "muted": "#888a93",
+  "glow": [
+   "#84a0c6",
+   "#a093c7",
+   "#89b8c2"
+  ]
  },
  "iceberg-light": {
   "family": "iceberg",
@@ -197,7 +317,12 @@
   "panel": "#dfe0e4",
   "text": "#33374c",
   "accent": "#668e3d",
-  "muted": "#575b6c"
+  "muted": "#575b6c",
+  "glow": [
+   "#2d539e",
+   "#7759b4",
+   "#3f83a6"
+  ]
  },
  "jellybeans-default": {
   "family": "jellybeans",
@@ -205,7 +330,12 @@
   "panel": "#1c1c1c",
   "text": "#dedede",
   "accent": "#94b979",
-  "muted": "#979797"
+  "muted": "#979797",
+  "glow": [
+   "#97bedc",
+   "#e1c0fa",
+   "#00988e"
+  ]
  },
  "kanagawa-dragon": {
   "family": "kanagawa",
@@ -213,7 +343,12 @@
   "panel": "#211f1f",
   "text": "#c5c9c5",
   "accent": "#8a9a7b",
-  "muted": "#888a88"
+  "muted": "#888a88",
+  "glow": [
+   "#8ba4b0",
+   "#a292a3",
+   "#8ea4a2"
+  ]
  },
  "kanagawa-lotus": {
   "family": "kanagawa",
@@ -221,7 +356,12 @@
   "panel": "#eae4b8",
   "text": "#545464",
   "accent": "#6f894e",
-  "muted": "#545464"
+  "muted": "#545464",
+  "glow": [
+   "#4d699b",
+   "#b35b79",
+   "#597b75"
+  ]
  },
  "kanagawa-wave": {
   "family": "kanagawa",
@@ -229,7 +369,12 @@
   "panel": "#28282f",
   "text": "#dcd7ba",
   "accent": "#76946a",
-  "muted": "#9a9787"
+  "muted": "#9a9787",
+  "glow": [
+   "#7e9cd8",
+   "#957fb8",
+   "#6a9589"
+  ]
  },
  "lucario-default": {
   "family": "lucario",
@@ -237,7 +382,12 @@
   "panel": "#354758",
   "text": "#f8f8f2",
   "accent": "#199c4b",
-  "muted": "#b0b7b9"
+  "muted": "#b0b7b9",
+  "glow": [
+   "#5c98cd",
+   "#ca94ff",
+   "#8be0fd"
+  ]
  },
  "miasma-default": {
   "family": "miasma",
@@ -245,7 +395,12 @@
   "panel": "#2a2a29",
   "text": "#c2c2b0",
   "accent": "#5f875f",
-  "muted": "#8a8a7e"
+  "muted": "#8a8a7e",
+  "glow": [
+   "#78824b",
+   "#bb7744",
+   "#c9a554"
+  ]
  },
  "moonfly-default": {
   "family": "moonfly",
@@ -253,7 +408,12 @@
   "panel": "#111111",
   "text": "#bdbdbd",
   "accent": "#8cc85f",
-  "muted": "#7e7e7e"
+  "muted": "#7e7e7e",
+  "glow": [
+   "#80a0ff",
+   "#cf87e8",
+   "#79dac8"
+  ]
  },
  "night-owl-dark": {
   "family": "night-owl",
@@ -261,7 +421,12 @@
   "panel": "#0b1f2f",
   "text": "#cccccc",
   "accent": "#22da6e",
-  "muted": "#858c92"
+  "muted": "#858c92",
+  "glow": [
+   "#82aaff",
+   "#c792ea",
+   "#21c7a8"
+  ]
  },
  "night-owl-light": {
   "family": "night-owl",
@@ -269,7 +434,12 @@
   "panel": "#ededee",
   "text": "#403f53",
   "accent": "#08916a",
-  "muted": "#646474"
+  "muted": "#646474",
+  "glow": [
+   "#288ed7",
+   "#d6438a",
+   "#2aa298"
+  ]
  },
  "nightfly-default": {
   "family": "nightfly",
@@ -277,7 +447,12 @@
   "panel": "#0a1f2f",
   "text": "#bdc1c6",
   "accent": "#a1cd5e",
-  "muted": "#7b858e"
+  "muted": "#7b858e",
+  "glow": [
+   "#82aaff",
+   "#c792ea",
+   "#7fdbca"
+  ]
  },
  "nightfox-dawnfox": {
   "family": "nightfox",
@@ -285,7 +460,12 @@
   "panel": "#f2ece7",
   "text": "#575279",
   "accent": "#618774",
-  "muted": "#787290"
+  "muted": "#787290",
+  "glow": [
+   "#286983",
+   "#907aa9",
+   "#56949f"
+  ]
  },
  "nightfox-dayfox": {
   "family": "nightfox",
@@ -293,7 +473,12 @@
   "panel": "#ede8e7",
   "text": "#3d2b5a",
   "accent": "#396847",
-  "muted": "#7e718e"
+  "muted": "#7e718e",
+  "glow": [
+   "#2848a9",
+   "#6e33ce",
+   "#287980"
+  ]
  },
  "nightfox-default": {
   "family": "nightfox",
@@ -301,7 +486,12 @@
   "panel": "#222c38",
   "text": "#cdcecf",
   "accent": "#81b29a",
-  "muted": "#8e9297"
+  "muted": "#8e9297",
+  "glow": [
+   "#719cd6",
+   "#9d79d6",
+   "#63cdcf"
+  ]
  },
  "nightfox-duskfox": {
   "family": "nightfox",
@@ -309,7 +499,12 @@
   "panel": "#2c2a40",
   "text": "#e0def4",
   "accent": "#a3be8c",
-  "muted": "#9e9cb2"
+  "muted": "#9e9cb2",
+  "glow": [
+   "#569fba",
+   "#c4a7e7",
+   "#9ccfd8"
+  ]
  },
  "noctis-azureus": {
   "family": "noctis",
@@ -317,7 +512,12 @@
   "panel": "#0e2432",
   "text": "#becfda",
   "accent": "#49e9a6",
-  "muted": "#7d909c"
+  "muted": "#7d909c",
+  "glow": [
+   "#49ace9",
+   "#df769b",
+   "#49d6e9"
+  ]
  },
  "noctis-bordo": {
   "family": "noctis",
@@ -325,7 +525,12 @@
   "panel": "#2f282a",
   "text": "#cbbec2",
   "accent": "#49e9a6",
-  "muted": "#92878a"
+  "muted": "#92878a",
+  "glow": [
+   "#49ace9",
+   "#df769b",
+   "#49d6e9"
+  ]
  },
  "noctis-default": {
   "family": "noctis",
@@ -333,7 +538,12 @@
   "panel": "#0c2224",
   "text": "#b2cacd",
   "accent": "#49e9a6",
-  "muted": "#758c8f"
+  "muted": "#758c8f",
+  "glow": [
+   "#49ace9",
+   "#df769b",
+   "#49d6e9"
+  ]
  },
  "noctis-minimus": {
   "family": "noctis",
@@ -341,7 +551,12 @@
   "panel": "#172229",
   "text": "#c5cdd3",
   "accent": "#72c09f",
-  "muted": "#858e94"
+  "muted": "#858e94",
+  "glow": [
+   "#6196b8",
+   "#c28097",
+   "#72b7c0"
+  ]
  },
  "nord-default": {
   "family": "nord",
@@ -349,7 +564,12 @@
   "panel": "#363c48",
   "text": "#d8dee9",
   "accent": "#a3be8c",
-  "muted": "#9ca2ae"
+  "muted": "#9ca2ae",
+  "glow": [
+   "#81a1c1",
+   "#b48ead",
+   "#88c0d0"
+  ]
  },
  "nordic-default": {
   "family": "nordic",
@@ -357,7 +577,12 @@
   "panel": "#2c313b",
   "text": "#bbc3d4",
   "accent": "#a3be8c",
-  "muted": "#868d9c"
+  "muted": "#868d9c",
+  "glow": [
+   "#5e81ac",
+   "#b48ead",
+   "#8fbcbb"
+  ]
  },
  "one-dark": {
   "family": "one",
@@ -365,7 +590,12 @@
   "panel": "#2f333b",
   "text": "#abb2bf",
   "accent": "#98c379",
-  "muted": "#9197a3"
+  "muted": "#9197a3",
+  "glow": [
+   "#61afef",
+   "#c678dd",
+   "#56b6c2"
+  ]
  },
  "one-light": {
   "family": "one",
@@ -373,7 +603,12 @@
   "panel": "#eeeeee",
   "text": "#2a2b33",
   "accent": "#3e953a",
-  "muted": "#727378"
+  "muted": "#727378",
+  "glow": [
+   "#2f5af3",
+   "#a00095",
+   "#3e953a"
+  ]
  },
  "one-half-dark": {
   "family": "one-half",
@@ -381,7 +616,12 @@
   "panel": "#31353d",
   "text": "#dcdfe4",
   "accent": "#98c379",
-  "muted": "#9da0a6"
+  "muted": "#9da0a6",
+  "glow": [
+   "#61afef",
+   "#c678dd",
+   "#56b6c2"
+  ]
  },
  "one-half-light": {
   "family": "one-half",
@@ -389,7 +629,12 @@
   "panel": "#f0f0f1",
   "text": "#383a42",
   "accent": "#50a14f",
-  "muted": "#5f6067"
+  "muted": "#5f6067",
+  "glow": [
+   "#0184bc",
+   "#a626a4",
+   "#0997b3"
+  ]
  },
  "panda-default": {
   "family": "panda",
@@ -397,7 +642,12 @@
   "panel": "#313233",
   "text": "#cccccc",
   "accent": "#19f9d8",
-  "muted": "#939394"
+  "muted": "#939394",
+  "glow": [
+   "#45a9f9",
+   "#ff75b5",
+   "#b084eb"
+  ]
  },
  "posterpole-default": {
   "family": "posterpole",
@@ -405,7 +655,12 @@
   "panel": "#2d2a31",
   "text": "#c6c0b9",
   "accent": "#778c73",
-  "muted": "#8e8987"
+  "muted": "#8e8987",
+  "glow": [
+   "#6c7f93",
+   "#b894af",
+   "#8ea4a2"
+  ]
  },
  "posterpole-gray": {
   "family": "posterpole",
@@ -413,7 +668,12 @@
   "panel": "#272727",
   "text": "#c6c0b9",
   "accent": "#778c73",
-  "muted": "#8c8883"
+  "muted": "#8c8883",
+  "glow": [
+   "#6c7f93",
+   "#b894af",
+   "#8ea4a2"
+  ]
  },
  "rose-pine-dawn": {
   "family": "rose-pine",
@@ -421,7 +681,12 @@
   "panel": "#f7f2ed",
   "text": "#575279",
   "accent": "#286983",
-  "muted": "#797491"
+  "muted": "#797491",
+  "glow": [
+   "#56949f",
+   "#907aa9",
+   "#d7827e"
+  ]
  },
  "rose-pine-default": {
   "family": "rose-pine",
@@ -429,7 +694,12 @@
   "panel": "#292738",
   "text": "#e0def4",
   "accent": "#31748f",
-  "muted": "#9c9aaf"
+  "muted": "#9c9aaf",
+  "glow": [
+   "#9ccfd8",
+   "#c4a7e7",
+   "#ebbcba"
+  ]
  },
  "rose-pine-moon": {
   "family": "rose-pine",
@@ -437,7 +707,12 @@
   "panel": "#333048",
   "text": "#e0def4",
   "accent": "#3e8fb0",
-  "muted": "#a09eb5"
+  "muted": "#a09eb5",
+  "glow": [
+   "#9ccfd8",
+   "#c4a7e7",
+   "#ea9a97"
+  ]
  },
  "seoul256-dark": {
   "family": "seoul256",
@@ -445,7 +720,12 @@
   "panel": "#424242",
   "text": "#d0d0d0",
   "accent": "#85add4",
-  "muted": "#9c9c9c"
+  "muted": "#9c9c9c",
+  "glow": [
+   "#85add4",
+   "#d7afaf",
+   "#87afaf"
+  ]
  },
  "seoul256-light": {
   "family": "seoul256",
@@ -453,7 +733,12 @@
   "panel": "#d3d3d3",
   "text": "#4e4e4e",
   "accent": "#875f87",
-  "muted": "#4e4e4e"
+  "muted": "#4e4e4e",
+  "glow": [
+   "#5f87ae",
+   "#875f87",
+   "#5f8787"
+  ]
  },
  "shades-of-purple-default": {
   "family": "shades-of-purple",
@@ -461,7 +746,12 @@
   "panel": "#292949",
   "text": "#ffffff",
   "accent": "#3ad900",
-  "muted": "#b0b0bc"
+  "muted": "#b0b0bc",
+  "glow": [
+   "#7857fe",
+   "#ff2c70",
+   "#80fcff"
+  ]
  },
  "shades-of-purple-super-dark": {
   "family": "shades-of-purple",
@@ -469,7 +759,12 @@
   "panel": "#212136",
   "text": "#ffffff",
   "accent": "#3ad900",
-  "muted": "#adadb5"
+  "muted": "#adadb5",
+  "glow": [
+   "#7857fe",
+   "#ff2c70",
+   "#80fcff"
+  ]
  },
  "solarized-dark": {
   "family": "solarized",
@@ -477,7 +772,12 @@
   "panel": "#07303b",
   "text": "#839496",
   "accent": "#859900",
-  "muted": "#839496"
+  "muted": "#839496",
+  "glow": [
+   "#268bd2",
+   "#d33682",
+   "#2aa198"
+  ]
  },
  "solarized-light": {
   "family": "solarized",
@@ -485,7 +785,12 @@
   "panel": "#f5f0de",
   "text": "#657b83",
   "accent": "#268bd2",
-  "muted": "#657b83"
+  "muted": "#657b83",
+  "glow": [
+   "#268bd2",
+   "#d33682",
+   "#2aa198"
+  ]
  },
  "sonokai-andromeda": {
   "family": "sonokai",
@@ -493,7 +798,12 @@
   "panel": "#343642",
   "text": "#e1e3e4",
   "accent": "#9ed06c",
-  "muted": "#a1a3a8"
+  "muted": "#a1a3a8",
+  "glow": [
+   "#6dcae8",
+   "#bb97ee",
+   "#f89860"
+  ]
  },
  "sonokai-atlantis": {
   "family": "sonokai",
@@ -501,7 +811,12 @@
   "panel": "#333841",
   "text": "#e1e3e4",
   "accent": "#9dd274",
-  "muted": "#a1a4a8"
+  "muted": "#a1a4a8",
+  "glow": [
+   "#72cce8",
+   "#ba9cf3",
+   "#f69c5e"
+  ]
  },
  "sonokai-default": {
   "family": "sonokai",
@@ -509,7 +824,12 @@
   "panel": "#35373d",
   "text": "#e2e2e3",
   "accent": "#9ed072",
-  "muted": "#a2a3a6"
+  "muted": "#a2a3a6",
+  "glow": [
+   "#76cce0",
+   "#b39df3",
+   "#f39660"
+  ]
  },
  "sonokai-shusia": {
   "family": "sonokai",
@@ -517,7 +837,12 @@
   "panel": "#363337",
   "text": "#e3e1e4",
   "accent": "#9ecd6f",
-  "muted": "#a3a1a4"
+  "muted": "#a3a1a4",
+  "glow": [
+   "#7accd7",
+   "#ab9df2",
+   "#ef9062"
+  ]
  },
  "srcery-default": {
   "family": "srcery",
@@ -525,7 +850,12 @@
   "panel": "#272522",
   "text": "#fce8c3",
   "accent": "#519f50",
-  "muted": "#aea088"
+  "muted": "#aea088",
+  "glow": [
+   "#2c78bf",
+   "#e02c6d",
+   "#0aaeb3"
+  ]
  },
  "tender-default": {
   "family": "tender",
@@ -533,7 +863,12 @@
   "panel": "#323232",
   "text": "#eeeeee",
   "accent": "#c9d05c",
-  "muted": "#a9a9a9"
+  "muted": "#a9a9a9",
+  "glow": [
+   "#b3deef",
+   "#d3b987",
+   "#73cef4"
+  ]
  },
  "tokyo-night-day": {
   "family": "tokyo-night",
@@ -541,7 +876,12 @@
   "panel": "#d8dce5",
   "text": "#3760bf",
   "accent": "#587539",
-  "muted": "#3760bf"
+  "muted": "#3760bf",
+  "glow": [
+   "#2e7de9",
+   "#9854f1",
+   "#007197"
+  ]
  },
  "tokyo-night-default": {
   "family": "tokyo-night",
@@ -549,7 +889,12 @@
   "panel": "#222430",
   "text": "#c0caf5",
   "accent": "#9ece6a",
-  "muted": "#868dad"
+  "muted": "#868dad",
+  "glow": [
+   "#7aa2f7",
+   "#bb9af7",
+   "#7dcfff"
+  ]
  },
  "tokyo-night-moon": {
   "family": "tokyo-night",
@@ -557,7 +902,12 @@
   "panel": "#2a2d40",
   "text": "#c8d3f5",
   "accent": "#c3e88d",
-  "muted": "#8e96b2"
+  "muted": "#8e96b2",
+  "glow": [
+   "#82aaff",
+   "#c099ff",
+   "#86e1fc"
+  ]
  },
  "tokyo-night-storm": {
   "family": "tokyo-night",
@@ -565,7 +915,12 @@
   "panel": "#2c3044",
   "text": "#c0caf5",
   "accent": "#9ece6a",
-  "muted": "#8991b4"
+  "muted": "#8991b4",
+  "glow": [
+   "#7aa2f7",
+   "#bb9af7",
+   "#7dcfff"
+  ]
  },
  "tomorrow-default": {
   "family": "tomorrow",
@@ -573,7 +928,12 @@
   "panel": "#f6f6f6",
   "text": "#4d4d4c",
   "accent": "#718c00",
-  "muted": "#717170"
+  "muted": "#717170",
+  "glow": [
+   "#4271ae",
+   "#8959a8",
+   "#3e999f"
+  ]
  },
  "tomorrow-night": {
   "family": "tomorrow",
@@ -581,7 +941,12 @@
   "panel": "#252729",
   "text": "#c5c8c6",
   "accent": "#b5bd68",
-  "muted": "#8a8d8c"
+  "muted": "#8a8d8c",
+  "glow": [
+   "#81a2be",
+   "#b294bb",
+   "#8abeb7"
+  ]
  },
  "tomorrow-night-blue": {
   "family": "tomorrow",
@@ -589,7 +954,12 @@
   "panel": "#0d2f5a",
   "text": "#ffffff",
   "accent": "#d1f1a9",
-  "muted": "#a6b2c2"
+  "muted": "#a6b2c2",
+  "glow": [
+   "#bbdaff",
+   "#ebbbff",
+   "#99ffff"
+  ]
  },
  "tomorrow-night-bright": {
   "family": "tomorrow",
@@ -597,7 +967,12 @@
   "panel": "#0c0c0c",
   "text": "#eaeaea",
   "accent": "#b9ca4a",
-  "muted": "#989898"
+  "muted": "#989898",
+  "glow": [
+   "#7aa6da",
+   "#c397d8",
+   "#70c0b1"
+  ]
  },
  "tomorrow-night-eighties": {
   "family": "tomorrow",
@@ -605,7 +980,12 @@
   "panel": "#353535",
   "text": "#cccccc",
   "accent": "#99cc99",
-  "muted": "#949494"
+  "muted": "#949494",
+  "glow": [
+   "#6699cc",
+   "#cc99cc",
+   "#66cccc"
+  ]
  },
  "zenbones-neobones-dark": {
   "family": "zenbones",
@@ -613,7 +993,12 @@
   "panel": "#182228",
   "text": "#c6d5cf",
   "accent": "#90ff6b",
-  "muted": "#869391"
+  "muted": "#869391",
+  "glow": [
+   "#8190d4",
+   "#b279a7",
+   "#66a5ad"
+  ]
  },
  "zenbones-neobones-light": {
   "family": "zenbones",
@@ -621,7 +1006,12 @@
   "panel": "#dbe3dc",
   "text": "#202e18",
   "accent": "#567a30",
-  "muted": "#657160"
+  "muted": "#657160",
+  "glow": [
+   "#286486",
+   "#88507d",
+   "#3b8992"
+  ]
  },
  "zenbones-zenwritten-dark": {
   "family": "zenbones",
@@ -629,7 +1019,12 @@
   "panel": "#212121",
   "text": "#bbbbbb",
   "accent": "#819b69",
-  "muted": "#828282"
+  "muted": "#828282",
+  "glow": [
+   "#6099c0",
+   "#b279a7",
+   "#66a5ad"
+  ]
  },
  "zenbones-zenwritten-light": {
   "family": "zenbones",
@@ -637,6 +1032,11 @@
   "panel": "#e5e5e5",
   "text": "#353535",
   "accent": "#4f6c31",
-  "muted": "#5a5a5a"
+  "muted": "#5a5a5a",
+  "glow": [
+   "#286486",
+   "#88507d",
+   "#3b8992"
+  ]
  }
 }

@@ -6,7 +6,7 @@ export type Block =
   | { type: 'links'; title?: string; links: { label: string; url: string }[] }
   | { type: 'gallery'; title?: string; images: { src: string; alt: string }[] }
 export interface Page { slug: string; title: string; columns: 1 | 2; blocks: Block[] }
-export interface Theme { bg: string; panel: string; text: string; accent: string; muted: string }
+export interface Theme { bg: string; panel: string; text: string; accent: string; muted: string; glow?: string[] }
 export interface Content { name: string; theme: Theme; pages: Page[] }
 
 export function isSafeUrl(url: string): boolean {
@@ -53,10 +53,16 @@ const block: Check = (v, p) => {
 
 const colour: Check = (v, p) => { if (typeof v !== 'string' || !/^#[0-9a-f]{6}$/i.test(v)) fail(p, 'expected a colour like #1a2b3c') }
 
+const glow: Check = (v, p) => {
+  if (v === undefined) return
+  if (!Array.isArray(v) || v.length !== 3) fail(p, 'expected 3 colours')
+  list(colour)(v, p)
+}
+
 const page = shape({
   slug: (v, p) => {
     if (typeof v !== 'string' || !(lenient || /^[a-z0-9-]+$/.test(v))) fail(p, 'slug must use a-z, 0-9 and -')
-    if (v === 'admin' && !lenient) fail(p, 'slug "admin" is reserved for the admin area')
+    if (v === 'admin-controls' && !lenient) fail(p, 'slug "admin-controls" is reserved for the admin area')
   },
   title: str,
   columns: (v, p) => { if (v !== 1 && v !== 2) fail(p, 'columns must be 1 or 2') },
@@ -66,7 +72,7 @@ const page = shape({
 export function parseContent(json: unknown): Content {
   shape({
     name: str,
-    theme: shape({ bg: colour, panel: colour, text: colour, accent: colour, muted: colour }),
+    theme: shape({ bg: colour, panel: colour, text: colour, accent: colour, muted: colour, glow }),
     pages: list(page),
   })(json, 'content')
   const content = json as Content

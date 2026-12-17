@@ -77,5 +77,5 @@ function Site() {
 
 export function App() {
   const hash = useHash()
-  return hash === '#/admin' ? <Admin /> : <Site />
+  return hash === '#/admin-controls' ? <Admin /> : <Site />
 }

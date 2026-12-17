@@ -205,6 +205,16 @@ export function Admin() {
                     <input type="color" value={content.theme[key]} onChange={(e) => edit((c) => ({ ...c, theme: { ...c.theme, [key]: e.target.value } }))} />
                   </label>
                 ))}
+                {[0, 1, 2].map((n) => (
+                  <label key={n}>glow {n + 1}
+                    <input type="color" value={(content.theme.glow ?? [content.theme.accent, content.theme.accent, content.theme.muted])[n]}
+                      onChange={(e) => edit((c) => {
+                        const glow = [...(c.theme.glow ?? [c.theme.accent, c.theme.accent, c.theme.muted])]
+                        glow[n] = e.target.value
+                        return { ...c, theme: { ...c.theme, glow } }
+                      })} />
+                  </label>
+                ))}
               </div>
             </details>
 

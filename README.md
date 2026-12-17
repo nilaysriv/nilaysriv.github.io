@@ -2,7 +2,7 @@
 
 Terminal-style portfolio of Nilay Rakesh, Full Stack and DevOps Engineer. React, TypeScript, Vite.
 
-**Live:** https://nilaysriv.github.io/ · **Admin:** https://nilaysriv.github.io/#/admin
+**Live:** https://nilaysriv.github.io/ · **Admin:** type `admin-controls` in the site's prompt
 
 ## How it works
 

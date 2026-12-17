@@ -52,3 +52,14 @@ test('every terminal scheme is selectable, by variant or family name', () => {
   for (const theme of Object.values(THEMES))
     for (const colour of [theme.bg, theme.panel, theme.text, theme.accent, theme.muted]) expect(colour).toMatch(/^#[0-9a-f]{6}$/)
 })
+
+test('admin-controls opens the admin login and is not advertised', () => {
+  expect(run('admin-controls', c)).toEqual({ kind: 'go', slug: 'admin-controls' })
+  const help = run('help', c)
+  expect(help.kind === 'print' && help.lines.join(' ')).not.toContain('admin')
+})
+
+test('each scheme glows in its own colours', () => {
+  for (const theme of Object.values(THEMES)) expect(theme.glow).toHaveLength(3)
+  expect(THEMES['dracula-default'].glow).not.toEqual(THEMES['gruvbox-dark'].glow)
+})

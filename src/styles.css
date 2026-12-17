@@ -78,9 +78,9 @@ body::before, body::after { content: ""; position: fixed; inset: 0; pointer-even
 body::before {
   inset: -20%;
   background:
-    radial-gradient(circle at 20% 25%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 38%),
-    radial-gradient(circle at 80% 70%, color-mix(in srgb, var(--muted) 30%, transparent), transparent 40%),
-    radial-gradient(circle at 65% 15%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 30%);
+    radial-gradient(circle at 20% 25%, color-mix(in srgb, var(--glow1, var(--accent)) 30%, transparent), transparent 38%),
+    radial-gradient(circle at 80% 70%, color-mix(in srgb, var(--glow2, var(--accent)) 30%, transparent), transparent 40%),
+    radial-gradient(circle at 65% 15%, color-mix(in srgb, var(--glow3, var(--muted)) 24%, transparent), transparent 34%);
   animation: drift 24s ease-in-out infinite alternate;
 }
 body::after { background: repeating-linear-gradient(transparent 0 3px, color-mix(in srgb, var(--text) 3%, transparent) 3px 4px); }
