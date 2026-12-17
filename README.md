@@ -1,68 +1,25 @@
-# Nilay Rakesh - Developer Portfolio
+# nilaysriv.github.io
 
-This is the personal portfolio website of **Nilay**, a B.Tech Bioinformatics student with a strong background in programming, data analysis, and computational biology. This site showcases my skills, experience, and selected projects in a sleek, modern interface.
+Terminal-style portfolio of Nilay Rakesh, Full Stack and DevOps Engineer. React, TypeScript, Vite.
 
-## 🌐 Live Demo
-[View Portfolio](https://nilaysriv.github.io/)
+**Live:** https://nilaysriv.github.io/ · **Admin:** https://nilaysriv.github.io/#/admin
 
----
+## How it works
 
-## ✨ Features
+- `main` holds the code. The `content` branch holds `content.json` and `uploads/`.
+- The admin area commits to `content` and starts the `deploy` workflow. Changes are live in 1-2 minutes.
 
-- **Responsive Design**
-- *Modern color palette*
-- **Custom grid layout** for skills with icons
-- Smooth hover effects and clean sectioning
-- Built using **HTML5, CSS3, JavaScript**
+## Run locally
 
----
-
-## 🔧 Technologies Used
-
-- **Languages**: HTML, CSS, JavaScript
-- **Fonts**: [Raleway](https://fonts.google.com/specimen/Raleway)
-- **Icons**: [Devicon](https://devicon.dev/)
-- **Color Theme**: Modern AMOLED palette
-- **Editor**: JetBeans WebStorm
-
----
-
-## 📂 Folder Structure
-
+```sh
+git worktree add content content
+npm install
+npm run dev      # also: npm test, npm run build
 ```
 
-.
-├── index.html        # Main HTML structure
-├── styles.css        # Custom CSS styling
-├── script.js         # (Optional) Future enhancements
-├── README.md         # Project documentation
-├── fox.png           #Logo 
+## One-time setup
 
-```
-
----
-
-
----
-
-## 🧠 About Me
-
-I'm a B.Tech Bioinformatics student with a strong foundation in programming and data analysis. I enjoy blending biology with technology to solve real-world problems. I’ve interned at leading startups and labs, gaining practical experience in both development and research.
-
----
-
-## 📬 Contact
-
-- 📧 Email: [nilayrakesh74@gmail.com](mailto:nilayrakesh74@gmail.com)
-- 🔗 [LinkedIn](https://www.linkedin.com/in/nilay-rakesh/)
-- 🐙 [GitHub](https://github.com/nilaysriv)
-
----
-
-## 📜 License
-
-This project is open source and available under the [MIT License](LICENSE).
-```
-
----
-
+1. Repo **Settings → Pages → Source: GitHub Actions**.
+2. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new): only this repository,
+   **Contents** and **Actions** read and write, with an expiry date.
+3. Paste it into the admin login. Only do this on your own devices; **logout** removes it.
