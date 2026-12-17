@@ -17,7 +17,7 @@ test('cat prints a page as text', () => {
 })
 test('theme switches presets', () => {
   expect(run('theme matrix', c)).toEqual({ kind: 'theme', name: 'matrix' })
-  expect(run('theme constructor', c)).toEqual(print(`theme: try ${Object.keys(THEMES).join(', ')}`))
+  expect(run('theme constructor', c)).toEqual(print('theme: unknown (run themes for the list)'))
 })
 test('open finds a link by label', () => {
   expect(run('open github', c)).toEqual({ kind: 'open', url: 'https://github.com/nilaysriv' })
@@ -32,4 +32,23 @@ test('help, clear, empty and unknown', () => {
 
 test('theme default returns to the owner colours', () => {
   expect(run('theme default', c)).toEqual({ kind: 'theme', name: 'default' })
+})
+
+test('open asks which one when labels repeat', () => {
+  const links = [{ label: 'Repo', url: 'https://a.co' }, { label: 'Repo', url: 'https://b.co' }]
+  const two = { ...c, pages: [{ ...c.pages[0], blocks: [{ type: 'links' as const, links }] }] }
+  expect(run('open repo', two)).toEqual(print('open: several links named repo:', '  open repo 1  https://a.co', '  open repo 2  https://b.co'))
+  expect(run('open repo 2', two)).toEqual({ kind: 'open', url: 'https://b.co' })
+  expect(run('open repo 3', two)).toEqual(print('open: no such link: repo 3'))
+})
+
+test('every terminal scheme is selectable, by variant or family name', () => {
+  expect(run('theme tokyo-night-storm', c)).toEqual({ kind: 'theme', name: 'tokyo-night-storm' })
+  expect(run('theme dracula', c)).toEqual({ kind: 'theme', name: 'dracula-default' })
+  expect(run('theme gruvbox', c)).toEqual({ kind: 'theme', name: 'gruvbox-dark' })
+  const listed = run('themes', c)
+  expect(listed.kind === 'print' && listed.lines.join(' ')).toContain('catppuccin')
+  expect(Object.keys(THEMES).length).toBeGreaterThanOrEqual(80)
+  for (const theme of Object.values(THEMES))
+    for (const colour of [theme.bg, theme.panel, theme.text, theme.accent, theme.muted]) expect(colour).toMatch(/^#[0-9a-f]{6}$/)
 })

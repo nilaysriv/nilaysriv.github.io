@@ -1,13 +1,14 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import type { Block, Content, Page } from '../content'
+import { readDraft, type Block, type Content, type Page } from '../content'
 import { BRANCH, createClient, REPO, uploadName, type Client } from '../github'
 import { PageView } from '../PageView'
 import { applyTheme } from '../theme'
+import { ThemeOptions } from '../ThemeOptions'
 import { THEMES } from '../themes'
 import { BlockEditor, emptyBlock, Field, RowButtons } from './BlockEditor'
 import { watchDeploy } from './deploy'
-import { move, removePage, tidy } from './edit'
-import { resizeToJpeg } from './image'
+import { move, removePage, tidy, unused } from './edit'
+import { prepareImage } from './image'
 
 const ASSETS = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/`
 const TOKEN = 'gh-token'
@@ -52,11 +53,12 @@ export function Admin() {
   const login = (value: string) => run(async () => {
     const next = createClient(value)
     const loaded = await next.load()
-    const saved = localStorage.getItem(DRAFT)
+    const stored = localStorage.getItem(DRAFT)
+    const saved = readDraft(stored)
     localStorage.setItem(TOKEN, value)
     setClient(next)
-    setDraft(saved ? (JSON.parse(saved) as Draft) : { ...loaded, dirty: false })
-    say(saved ? 'restored unpublished draft' : 'content loaded')
+    setDraft(saved ?? { ...loaded, dirty: false })
+    say(saved ? 'restored unpublished draft' : stored ? 'saved draft was damaged and has been dropped' : 'content loaded')
   })
 
   useEffect(() => {
@@ -68,6 +70,7 @@ export function Admin() {
     setToken('')
     setClient(undefined)
     setDraft(undefined)
+    setRetry(false)
     setLog([])
   }
 
@@ -110,8 +113,8 @@ export function Admin() {
   const upload = (blockIndex: number, files: File[]) => run(async () => {
     for (const [i, file] of files.entries()) {
       try {
-        const data = await resizeToJpeg(file)
-        const src = await client.upload(uploadName(file.name, Date.now() + i), data)
+        const { data, ext } = await prepareImage(file)
+        const src = await client.upload(uploadName(file.name, Date.now() + i, ext), data)
         editPage((p) => ({
           ...p,
           blocks: p.blocks.map((b, j) =>
@@ -146,6 +149,16 @@ export function Admin() {
     }
   })
 
+  // Compares against what is published now, so another device's uploads are not removed.
+  const cleanup = () => run(async () => {
+    const live = await client.load()
+    const dead = unused(await client.listUploads(), live.content)
+    if (!dead.length) return say('no unused uploads')
+    if (!confirm(`Delete ${dead.length} uploads that no published page uses?`)) return
+    for (const file of dead) await client.remove(file.path, file.sha)
+    say(`deleted ${dead.length} unused uploads`)
+  })
+
   const discard = () => run(async () => {
     if (draft.dirty && !confirm('Discard unpublished changes?')) return
     setDraft({ ...(await client.load()), dirty: false })
@@ -161,6 +174,7 @@ export function Admin() {
           <button onClick={publish} disabled={busy || !draft.dirty}>publish</button>
           {retry && !busy && <button onClick={() => run(deploy)}>retry deploy</button>}
           <button onClick={discard} disabled={busy}>reload</button>
+          <button onClick={cleanup} disabled={busy || draft.dirty} title="Publish first">clean uploads</button>
           <button onClick={logout} disabled={busy}>logout</button>
           <a className="button" href="#/">site</a>
         </div>
@@ -180,9 +194,9 @@ export function Admin() {
               <summary>Site and theme</summary>
               <Field label="Name" value={content.name} onChange={(name) => edit((c) => ({ ...c, name }))} />
               <label className="field">Theme preset
-                <select value="" onChange={(e) => edit((c) => ({ ...c, theme: { ...THEMES[e.target.value as keyof typeof THEMES] } }))}>
+                <select value="" onChange={(e) => edit((c) => ({ ...c, theme: { ...THEMES[e.target.value] } }))}>
                   <option value="" disabled>choose…</option>
-                  {Object.keys(THEMES).map((name) => <option key={name}>{name}</option>)}
+                  <ThemeOptions />
                 </select>
               </label>
               <div className="colors">

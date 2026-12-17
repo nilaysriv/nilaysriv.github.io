@@ -26,3 +26,9 @@ function tidyBlock(b: Block): Block {
 export function tidy(content: Content): Content {
   return { ...content, pages: content.pages.map((p) => ({ ...p, blocks: p.blocks.map(tidyBlock) })) }
 }
+
+// A file counts as used if any part of the published content mentions its path.
+export function unused<T extends { path: string }>(files: T[], content: Content): T[] {
+  const text = JSON.stringify(content)
+  return files.filter((f) => !text.includes(f.path))
+}

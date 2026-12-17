@@ -1,6 +1,6 @@
 import type { Content, Page } from './content'
 
-export const theme = { bg: '#000', panel: '#111', text: '#eee', accent: '#0f0', muted: '#888' }
+export const theme = { bg: '#000000', panel: '#111111', text: '#eeeeee', accent: '#00ff00', muted: '#888888' }
 export const home: Page = {
   slug: 'home', title: 'Home', columns: 1,
   blocks: [{ type: 'links', links: [{ label: 'GitHub', url: 'https://github.com/nilaysriv' }] }],

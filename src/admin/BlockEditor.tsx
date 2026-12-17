@@ -97,7 +97,7 @@ function Body({ block, onChange, assetBase, onUpload }: Props) {
       return (
         <>
           {block.images.map((img, i) => (
-            <div className="row image-row" key={img.src}>
+            <div className="row image-row" key={i}>
               <img src={assetBase + img.src} alt="" loading="lazy" />
               <Field label="Description" value={img.alt}
                 onChange={(alt) => onChange({ ...block, images: block.images.map((x, j) => (j === i ? { ...x, alt } : x)) })} />
@@ -105,7 +105,7 @@ function Body({ block, onChange, assetBase, onUpload }: Props) {
             </div>
           ))}
           <label className="field">Upload images
-            <input type="file" accept="image/*" multiple onChange={(e) => {
+            <input type="file" accept="image/*,.heic,.heif" multiple onChange={(e) => {
               const files = [...(e.target.files ?? [])]
               e.target.value = ''
               if (files.length) onUpload(files)

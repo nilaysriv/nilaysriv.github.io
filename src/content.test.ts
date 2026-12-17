@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { isSafeUrl, parseContent } from './content'
+import { isSafeUrl, parseContent, readDraft } from './content'
 import { fixture, home, theme } from './fixture'
 
 const withPages = (pages: unknown[]) => ({ name: 'x', theme, pages })
@@ -30,4 +30,18 @@ test('rejects bad content, naming the problem', () => {
 test('the content being published is valid', () => {
   const live = JSON.parse(readFileSync('content/content.json', 'utf8'))
   expect(() => parseContent(live)).not.toThrow()
+})
+
+test('rejects the reserved address and colours that are not hex', () => {
+  expect(() => parseContent(withPages([{ ...home, slug: 'admin' }]))).toThrow(/admin/)
+  expect(() => parseContent({ ...fixture, theme: { ...theme, bg: 'red' } })).toThrow(/theme\.bg/)
+})
+
+test('a half-finished draft is restorable, a damaged one is not', () => {
+  const half = withPages([{ ...home, slug: '', blocks: [{ type: 'links', links: [{ label: '', url: 'https://' }] }] }])
+  expect(readDraft(JSON.stringify({ content: half, sha: 'a', dirty: true }))?.sha).toBe('a')
+  expect(readDraft('{oops')).toBeNull()
+  expect(readDraft(JSON.stringify({ content: { name: 'x' }, sha: 'a' }))).toBeNull()
+  expect(readDraft(JSON.stringify({ content: half }))).toBeNull()
+  expect(readDraft(null)).toBeNull()
 })

@@ -5,7 +5,7 @@ A portfolio that helps land Full Stack and DevOps roles: React, terminal/DevOps 
 content from the new resume, and editable from an admin area without touching the repo by hand.
 
 ## Goals
-- Rebuild in React (Vite + TypeScript). No other runtime dependencies.
+- Rebuild in React (Vite + TypeScript). No other runtime dependencies, except `heic-to` (LGPL-3.0), loaded only when the admin uploads a HEIC photo.
 - Terminal-style interface that also works by clicking and tapping.
 - Admin area: upload images, change theme and colors, change layout, add/remove/reorder content and pages.
 - Works on phones, both the public site and the admin area.

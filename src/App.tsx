@@ -5,9 +5,8 @@ import { PageView } from './PageView'
 import { pageFor } from './route'
 import { TerminalBar } from './TerminalBar'
 import { applyTheme } from './theme'
+import { ThemeOptions } from './ThemeOptions'
 import { THEMES } from './themes'
-
-type ThemeName = keyof typeof THEMES
 
 function useHash() {
   const [hash, setHash] = useState(location.hash)
@@ -37,12 +36,17 @@ function Site() {
 
   useEffect(() => {
     if (!content) return
-    applyTheme(Object.hasOwn(THEMES, themeName) ? THEMES[themeName as ThemeName] : content.theme)
+    applyTheme(Object.hasOwn(THEMES, themeName) ? THEMES[themeName] : content.theme)
   }, [content, themeName])
 
   if (error) return <p className="status">error: {error}</p>
   if (!content) return <p className="status">loading…</p>
   const page = pageFor(hash, content)
+  const chooseTheme = (name: string) => {
+    if (name === 'default') localStorage.removeItem('theme')
+    else localStorage.setItem('theme', name)
+    setThemeName(name)
+  }
 
   return (
     <>
@@ -53,18 +57,19 @@ function Site() {
             <a key={p.slug} href={`#/${p.slug}`} aria-current={p === page ? 'page' : undefined}>{p.title}</a>
           ))}
         </nav>
+        <select className="theme-picker" aria-label="Color scheme" value={Object.hasOwn(THEMES, themeName) ? themeName : 'default'}
+          onChange={(e) => chooseTheme(e.target.value)}>
+          <option value="default">default colors</option>
+          <ThemeOptions />
+        </select>
       </header>
-      <main>
+      <main key={page.slug}>
         <h1>{page.slug === content.pages[0].slug ? content.name : page.title}</h1>
         <PageView page={page} assetBase="/" />
       </main>
       <TerminalBar
         content={content}
-        onTheme={(name) => {
-          if (name === 'default') localStorage.removeItem('theme')
-          else localStorage.setItem('theme', name)
-          setThemeName(name)
-        }}
+        onTheme={chooseTheme}
       />
     </>
   )

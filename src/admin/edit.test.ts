@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { fixture } from '../fixture'
-import { move, removePage, tidy } from './edit'
+import { move, removePage, tidy, unused } from './edit'
 
 test('move swaps neighbours, ignores the ends and never mutates', () => {
   const list = ['a', 'b', 'c']
@@ -31,4 +31,15 @@ test('tidy drops blank lines left by the editor', () => {
     { type: 'tags', groups: [{ label: 'x', tags: ['React'] }] },
     { type: 'timeline', entries: [{ role: 'r', org: 'o', period: 'p', bullets: ['b'] }] },
   ])
+})
+
+test('unused finds uploads no page refers to', () => {
+  const content = { ...fixture, pages: [{ ...fixture.pages[0], blocks: [{ type: 'gallery' as const, images: [{ src: 'uploads/a.jpg', alt: '' }] }] }] }
+  const files = [{ path: 'uploads/a.jpg', sha: '1' }, { path: 'uploads/b.jpg', sha: '2' }]
+  expect(unused(files, content)).toEqual([files[1]])
+})
+
+test('unused keeps files that a link or text points to', () => {
+  const content = { ...fixture, pages: [{ ...fixture.pages[0], blocks: [{ type: 'links' as const, links: [{ label: 'CV', url: 'https://x.github.io/uploads/cv.pdf' }] }] }] }
+  expect(unused([{ path: 'uploads/cv.pdf', sha: '1' }], content)).toEqual([])
 })

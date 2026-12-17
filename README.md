@@ -23,3 +23,5 @@ npm run dev      # also: npm test, npm run build
 2. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new): only this repository,
    **Contents** and **Actions** read and write, with an expiry date.
 3. Paste it into the admin login. Only do this on your own devices; **logout** removes it.
+
+Color schemes are generated from [terminalcolors.com](https://terminalcolors.com/); each belongs to its own author.

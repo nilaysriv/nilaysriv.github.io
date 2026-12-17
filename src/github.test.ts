@@ -51,7 +51,7 @@ test('a changed file is reported as a conflict', async () => {
 test('token problems are explained', async () => {
   await expect(fake(401).client.load()).rejects.toThrow(/token is invalid or expired/)
   await expect(fake(403).client.load()).rejects.toThrow(/token lacks access/)
-  await expect(fake(404).client.load()).rejects.toThrow(/token lacks access/)
+  await expect(fake(404).client.latestRun()).rejects.toThrow(/token lacks access/)
 })
 
 test('upload and deploy call the right endpoints', async () => {
@@ -75,4 +75,22 @@ test('a failed upload is not reported as a content conflict', async () => {
   const error = await fake(409).client.upload('1-a.jpg', 'QUJD').catch((e: Error) => e)
   expect(error).not.toBeInstanceOf(ConflictError)
   expect((error as Error).message).toMatch(/409/)
+})
+
+test('a missing content file is not blamed only on the token', async () => {
+  await expect(fake(404).client.load()).rejects.toThrow(/content\.json not found/)
+})
+
+test('uploads can keep their extension', () => {
+  expect(uploadName('Cat.GIF', 5, 'gif')).toBe('5-cat.gif')
+})
+
+test('lists and removes uploads on the content branch', async () => {
+  const list = fake(200, [{ path: 'uploads/a.jpg', sha: 's', type: 'file' }])
+  expect(await list.client.listUploads()).toEqual([{ path: 'uploads/a.jpg', sha: 's' }])
+  expect(list.calls[0].url).toContain('/contents/uploads?ref=content')
+  const del = fake(200)
+  await del.client.remove('uploads/a.jpg', 's')
+  expect(del.calls[0].init.method).toBe('DELETE')
+  expect(sent(del.calls[0])).toMatchObject({ branch: 'content', sha: 's' })
 })

@@ -22,8 +22,10 @@ type Check = (value: unknown, path: string) => void
 const fail = (path: string, want: string): never => {
   throw new Error(`${path}: ${want}`)
 }
+// Set while reading a saved draft, which may hold half-typed addresses and links.
+let lenient = false
 const str: Check = (v, p) => { if (typeof v !== 'string') fail(p, 'expected text') }
-const url: Check = (v, p) => { if (typeof v !== 'string' || !isSafeUrl(v)) fail(p, 'url must be http, https or mailto') }
+const url: Check = (v, p) => { if (typeof v !== 'string' || !(lenient || isSafeUrl(v))) fail(p, 'url must be http, https or mailto') }
 const list = (item: Check): Check => (v, p) => {
   if (!Array.isArray(v)) fail(p, 'expected a list')
   ;(v as unknown[]).forEach((x, i) => item(x, `${p}[${i}]`))
@@ -49,8 +51,13 @@ const block: Check = (v, p) => {
   blocks[b!.type as Block['type']](v, p)
 }
 
+const colour: Check = (v, p) => { if (typeof v !== 'string' || !/^#[0-9a-f]{6}$/i.test(v)) fail(p, 'expected a colour like #1a2b3c') }
+
 const page = shape({
-  slug: (v, p) => { if (typeof v !== 'string' || !/^[a-z0-9-]+$/.test(v)) fail(p, 'slug must use a-z, 0-9 and -') },
+  slug: (v, p) => {
+    if (typeof v !== 'string' || !(lenient || /^[a-z0-9-]+$/.test(v))) fail(p, 'slug must use a-z, 0-9 and -')
+    if (v === 'admin' && !lenient) fail(p, 'slug "admin" is reserved for the admin area')
+  },
   title: str,
   columns: (v, p) => { if (v !== 1 && v !== 2) fail(p, 'columns must be 1 or 2') },
   blocks: list(block),
@@ -59,12 +66,25 @@ const page = shape({
 export function parseContent(json: unknown): Content {
   shape({
     name: str,
-    theme: shape({ bg: str, panel: str, text: str, accent: str, muted: str }),
+    theme: shape({ bg: colour, panel: colour, text: colour, accent: colour, muted: colour }),
     pages: list(page),
   })(json, 'content')
   const content = json as Content
   if (content.pages.length === 0) fail('content.pages', 'need at least one page')
   const slugs = content.pages.map((p) => p.slug)
-  if (new Set(slugs).size !== slugs.length) fail('content.pages', 'duplicate slug')
+  if (!lenient && new Set(slugs).size !== slugs.length) fail('content.pages', 'duplicate slug')
   return content
+}
+
+export function readDraft(saved: string | null): { content: Content; sha: string; dirty: boolean } | null {
+  lenient = true
+  try {
+    const draft = JSON.parse(saved ?? 'null')
+    if (typeof draft?.sha !== 'string') return null
+    return { content: parseContent(draft.content), sha: draft.sha, dirty: true }
+  } catch {
+    return null
+  } finally {
+    lenient = false
+  }
 }
